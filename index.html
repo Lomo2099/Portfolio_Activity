@@ -1,720 +1,322 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kanav | AI &amp; ML Explorer - Portfolio</title>
-  <meta name="description" content="Portfolio of Kanav - 18-year-old AI/ML enthusiast, competitive athlete, game server developer, and robotics builder.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23126e7a'/><rect x='3' y='3' width='10' height='10' fill='%232be1ea'/><rect x='5' y='5' width='6' height='6' fill='%23ffffff'/></svg>">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanav Pandey | Software Engineering & AI/ML Portfolio</title>
+  <meta name="description" content="Developer portfolio of Kanav Pandey — S&AI Open-Source Contributions, Technical Projects, Skills, and Education." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: '#090d16',
+            card: '#111827',
+            border: '#1f2937',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f3f4f6;
+    }
+    .glass-nav {
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .target-highlight:target {
+      animation: highlightPulse 2s ease-out;
+    }
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.8); border-color: #10b981; }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374151; }
+  </style>
 </head>
-<body class="biome-overworld">
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Faint Texture Background Layer -->
-  <div id="mc-bg-texture-layer" class="mc-dirt-bg"></div>
-
-  <!-- Ambient Particle & Warp Effect Canvases -->
-  <canvas id="ambient-canvas"></canvas>
-  <canvas id="pearl-fx-canvas"></canvas>
-
-  <!-- Subtle Screen Warp Flash -->
-  <div id="teleport-flash"></div>
-
-  <!-- TOP HUD -->
-  <header class="mc-hud">
-    <div class="hud-left">
-      <div class="player-nametag">
-        <span class="player-rank">[DEV]</span>
-        <span class="player-name">Kanav</span>
-      </div>
-
-      <div class="hud-status-bars">
-        <div class="status-row">
-          <!-- 10 Hearts -->
-          <div class="hearts-container" title="Health: 100% Passion (Click for retro sound!)">
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-            <span class="hud-icon heart-full"></span>
-          </div>
-
-          <!-- 10 Hunger drumsticks -->
-          <div class="hunger-container" title="Hunger: 20/20 Hunger for Knowledge">
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-            <span class="hud-icon hunger-full"></span>
-          </div>
-        </div>
-
-        <!-- Experience Bar -->
-        <div class="xp-wrapper" title="Player Level: 18">
-          <div class="xp-bar-outer">
-            <div class="xp-bar-inner"></div>
-          </div>
-          <span class="xp-level">LVL 18</span>
-        </div>
-      </div>
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-slate-900 border border-emerald-500/50 text-emerald-300 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toastMessage">Copied to clipboard</span>
     </div>
+  </div>
 
-    <div class="hud-right">
-      <a href="#lab" class="hud-btn" id="hud-lab-btn" title="Open Interactive Lab">
-        <span>🧪</span> <span>LAB</span>
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#about" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-mono text-emerald-400 font-bold text-sm group-hover:bg-emerald-500/20 transition">
+          KP
+        </span>
+        <div class="flex flex-col">
+          <span class="font-semibold text-sm text-white leading-tight">Kanav Pandey</span>
+          <span class="font-mono text-[11px] text-slate-400 leading-tight">B.Tech CS (AI/ML)</span>
+        </div>
       </a>
 
-      <button class="hud-btn" id="edit-bio-btn" title="Quick edit your bio (Rubric 07)">
-        <span>✏️</span> <span>EDIT BIO</span>
-      </button>
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-300">
+        <a href="#about" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">1. About</a>
+        <a href="#skills" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">2. Skills</a>
+        <a href="#sai-contributions" class="px-3 py-2 rounded-lg hover:text-emerald-400 hover:bg-slate-800/60 transition">3. S&amp;AI PRs</a>
+        <a href="#projects" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">4. Projects</a>
+        <a href="#education" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">5. Education</a>
+        <a href="#contact" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition">6. Contact</a>
+      </nav>
 
-      <button class="hud-btn" id="inv-toggle-btn" title="Press E for Inventory">
-        <span>🎒</span> <span>INV [E]</span>
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:bg-slate-800 border border-slate-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
       </button>
+    </div>
 
-      <button class="hud-btn" id="sound-toggle-btn" title="Toggle 8-bit sound FX">
-        <span>🔊</span> <span id="sound-status-text">SFX: ON</span>
-      </button>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-3 space-y-1 text-sm">
+      <a href="#about" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">1. About Me</a>
+      <a href="#skills" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">2. Technical Skills</a>
+      <a href="#sai-contributions" class="block px-3 py-2.5 rounded-lg text-emerald-400 font-medium hover:bg-slate-800">3. S&amp;AI Contributions (10 PRs)</a>
+      <a href="#projects" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">4. Featured Projects</a>
+      <a href="#education" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">5. Education &amp; Achievements</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">6. Contact</a>
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="portfolio-container">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
 
-    <!-- HERO SECTION -->
-    <section id="hero" class="hero-card">
-      <img src="nether_lab_banner.png" alt="AI Laboratory and Redstone Workspace Banner" class="hero-banner-img" onerror="this.src='nether_lab_banner.jpg'">
-      
-      <div class="hero-content">
-        <!-- Splash Text -->
-        <div class="minecraft-splash-wrap">
-          <span class="minecraft-splash" id="minecraft-splash" title="Click me for new splash text!">Also try AI &amp; ML!</span>
+    <!-- =================================================================== -->
+    <!-- SECTION 1: HEADER / HERO + ABOUT ME                                 -->
+    <!-- =================================================================== -->
+    <section id="about" class="scroll-mt-24">
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-6 sm:p-10 shadow-xl">
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono text-cyan-300 bg-cyan-500/10 border border-cyan-500/20">
+            B.Tech CS (AI/ML) &bull; Class of 2030
+          </span>
         </div>
 
-        <!-- Player Avatar Frame -->
-        <div class="avatar-frame">
-          <img src="avatar.png" alt="Kanav's AI Pixel Art Avatar" class="avatar-img" onerror="this.src='avatar.jpg'">
-          <div class="avatar-badge">LVL 18 DEV</div>
-        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+          Kanav Pandey
+        </h1>
+        <p class="text-base sm:text-lg font-medium text-emerald-400 mb-6">
+          First-Year Computer Science (AI/ML) Undergraduate &bull; Backend Systems &amp; Open-Source Contributor
+        </p>
 
-        <!-- Hero Details -->
-        <div class="hero-details">
-          <h1>Hello, I'm <span class="highlight">Kanav</span></h1>
-          <p class="hero-tagline">&gt; 18-Year-Old Technologist &amp; AI / ML Explorer</p>
-          
-          <div class="hero-pills">
-            <span class="hero-pill">🤖 AI &amp; Machine Learning</span>
-            <span class="hero-pill">🏓 Delhi State TT Player</span>
-            <span class="hero-pill">🖥️ Computer Hardware Systems</span>
-            <span class="hero-pill">🕹️ Minecraft Server Architect</span>
-            <span class="hero-pill special">✨ Robotics Competitor</span>
+        <!-- 4-Sentence About Me Paragraph (Rubric Section 1) -->
+        <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400">01 // About Me</h2>
           </div>
-        </div>
-
-        <!-- Clean Navigation Actions -->
-        <div class="hero-action-box">
-          <div class="action-box-title">QUICK NAVIGATION</div>
-          <div class="hero-action-buttons">
-            <a href="#experience" class="mc-btn">
-              <span>⚡</span> Skills &amp; Systems
-            </a>
-            <a href="#achievements" class="mc-btn">
-              <span>🏆</span> Key Achievements
-            </a>
-            <a href="#lab" class="mc-btn lab-btn-highlight">
-              <span>🧪</span> Interactive Lab
-            </a>
-            <a href="#contact" class="mc-btn">
-              <span>✉️</span> Contact Kanav
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 1: ABOUT ME & AI/ML QUEST -->
-    <section id="about" class="section-wrapper">
-      <div class="mc-window">
-        <div class="mc-window-header">
-          <div class="window-title">
-            <span>📜</span> PROFILE DOSSIER // ABOUT KANAV
-          </div>
-          <span class="window-badge">STATUS: ACTIVE</span>
-        </div>
-
-        <div class="mc-window-body">
-          <div class="about-grid">
-            <div class="about-dossier">
-              <h3 class="dossier-heading">PLAYER IDENTIFICATION</h3>
-              <p class="dossier-text" id="about-bio-text">
-                I am an 18-year-old student and technology enthusiast with a relentless curiosity for how computers think and operate from the bare metal up to intelligent neural networks.
-              </p>
-              <p class="dossier-text">
-                Whether it's building high-performance Minecraft server backends, tuning computer hardware architectures, or training machine learning models, I approach technical problems with the discipline of a state-ranking athlete and the creativity of a sandbox builder.
-              </p>
-
-              <ul class="dossier-stats-list">
-                <li><span class="stat-label">Player Name:</span> <span class="stat-val">Kanav</span></li>
-                <li><span class="stat-label">Current Age:</span> <span class="stat-val">18 Years Old</span></li>
-                <li><span class="stat-label">Primary Specialization:</span> <span class="stat-val">AI / Machine Learning</span></li>
-                <li><span class="stat-label">Physical Agility:</span> <span class="stat-val">Delhi State Ranking Table Tennis</span></li>
-                <li><span class="stat-label">Hardware Mastery:</span> <span class="stat-val">Rig Assembly, Troubleshooting &amp; Benchmarks</span></li>
-              </ul>
-            </div>
-
-            <div class="ai-quest-card">
-              <div class="quest-header">
-                <svg class="quest-icon" viewBox="0 0 16 16">
-                  <rect width="16" height="16" fill="#1b1d36"/>
-                  <rect x="2" y="2" width="12" height="12" fill="#582a85"/>
-                  <rect x="4" y="4" width="8" height="8" fill="#55ffff"/>
-                  <rect x="6" y="6" width="4" height="4" fill="#ffffff"/>
-                </svg>
-                <h3 class="quest-title">ACTIVE QUEST: AI &amp; MACHINE LEARNING</h3>
-              </div>
-              <p class="quest-desc">
-                AI and Machine Learning represent the ultimate frontier where code ceases to be static logic and becomes dynamic perception. I am actively expanding my knowledge across:
-              </p>
-              <ul class="quest-steps">
-                <li class="quest-step">
-                  <span class="step-chk">[✓]</span>
-                  <div>
-                    <strong>Neural Network Foundations:</strong> Understanding weights, backpropagation, gradient descent, and activation functions.
-                  </div>
-                </li>
-                <li class="quest-step">
-                  <span class="step-chk">[✓]</span>
-                  <div>
-                    <strong>Computer Vision &amp; Robotics:</strong> Integrating intelligent sensors and spatial perception into autonomous hardware builds.
-                  </div>
-                </li>
-                <li class="quest-step">
-                  <span class="step-chk">[✓]</span>
-                  <div>
-                    <strong>Generative AI &amp; Agents:</strong> Leveraging intelligent agents and diffusion models for next-gen workflows.
-                  </div>
-                </li>
-                <li class="quest-step">
-                  <span class="step-chk">[&gt;]</span>
-                  <div>
-                    <strong>High-Performance Compute:</strong> Optimizing model pipelines on local GPUs and distributed server clusters.
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: EXPERIENCE (TECHNICAL SKILLS & SYSTEMS) -->
-    <section id="experience" class="section-wrapper">
-      <div class="mc-window">
-        <div class="mc-window-header">
-          <div class="window-title">
-            <span>⚡</span> TECHNICAL SKILLS &amp; SYSTEMS EXPERIENCE
-          </div>
-          <span class="window-badge">CORE CAPABILITIES</span>
-        </div>
-
-        <div class="mc-window-body">
-          <div class="experience-grid">
-            <!-- Skill 1: Git Version Control -->
-            <div class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-icon-box">
-                  <svg width="24" height="24" viewBox="0 0 16 16">
-                    <circle cx="4" cy="4" r="2.5" fill="#f05033"/>
-                    <circle cx="12" cy="8" r="2.5" fill="#f05033"/>
-                    <circle cx="4" cy="12" r="2.5" fill="#f05033"/>
-                    <line x1="4" y1="4" x2="4" y2="12" stroke="#f05033" stroke-width="1.5"/>
-                    <path d="M4 12 Q8 10 12 8" stroke="#f05033" stroke-width="1.5" fill="none"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="exp-title">Git &amp; Version Control</h4>
-                  <span class="exp-tier">BRANCHING &amp; CI/CD</span>
-                </div>
-              </div>
-              <p class="exp-desc">
-                Proficient in atomic commits, branch workflows (GitFlow, trunk-based), rebase operations, interactive staging, resolving complex merge conflicts, and automated GitHub Actions.
-              </p>
-              <div class="exp-tags">
-                <span class="exp-tag">Git CLI</span>
-                <span class="exp-tag">GitHub</span>
-                <span class="exp-tag">Branching</span>
-                <span class="exp-tag">Merge Conflicts</span>
-              </div>
-            </div>
-
-            <!-- Skill 2: CLI Commands & Shell Scripting -->
-            <div class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-icon-box">
-                  <svg width="24" height="24" viewBox="0 0 16 16">
-                    <rect x="1" y="2" width="14" height="12" fill="#1e1e1e" stroke="#55ff55" stroke-width="1"/>
-                    <path d="M4 6 L7 8 L4 10" stroke="#55ff55" stroke-width="1.5" fill="none"/>
-                    <line x1="9" y1="10" x2="12" y2="10" stroke="#55ff55" stroke-width="1.5"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="exp-title">CLI &amp; Shell Scripting</h4>
-                  <span class="exp-tier">BASH &amp; ZSH AUTOMATION</span>
-                </div>
-              </div>
-              <p class="exp-desc">
-                Command-line native: piping, text manipulation with grep/awk/sed, process inspection (top, htop, ps), cron job scheduling, remote SSH operations, and bash automation scripts.
-              </p>
-              <div class="exp-tags">
-                <span class="exp-tag">Zsh / Bash</span>
-                <span class="exp-tag">SSH Keys</span>
-                <span class="exp-tag">Pipes &amp; Regex</span>
-                <span class="exp-tag">Process Mgmt</span>
-              </div>
-            </div>
-
-            <!-- Skill 3: Computer Hardware Systems -->
-            <div class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-icon-box">
-                  <svg width="24" height="24" viewBox="0 0 16 16">
-                    <rect x="2" y="2" width="12" height="12" fill="#2d3748" stroke="#63b3ed" stroke-width="1"/>
-                    <rect x="5" y="5" width="6" height="6" fill="#3182ce"/>
-                    <line x1="4" y1="1" x2="4" y2="2" stroke="#cbd5e0" stroke-width="1"/>
-                    <line x1="8" y1="1" x2="8" y2="2" stroke="#cbd5e0" stroke-width="1"/>
-                    <line x1="12" y1="1" x2="12" y2="2" stroke="#cbd5e0" stroke-width="1"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="exp-title">Computer Hardware Systems</h4>
-                  <span class="exp-tier">ARCHITECTURE &amp; ASSEMBLY</span>
-                </div>
-              </div>
-              <p class="exp-desc">
-                Deep understanding of PC component compatibility, custom rig building, BIOS/UEFI configuration, PCIe lane allocation, memory timings, thermals, and hardware diagnostic troubleshooting.
-              </p>
-              <div class="exp-tags">
-                <span class="exp-tag">PC Assembly</span>
-                <span class="exp-tag">Thermals &amp; OC</span>
-                <span class="exp-tag">BIOS / UEFI</span>
-                <span class="exp-tag">Diagnostics</span>
-              </div>
-            </div>
-
-            <!-- Skill 4: Game Server Development -->
-            <div class="exp-card">
-              <div class="exp-card-header">
-                <div class="exp-icon-box">
-                  <svg width="24" height="24" viewBox="0 0 16 16">
-                    <rect x="2" y="1" width="12" height="14" fill="#3b2b1a" stroke="#8b5a2b" stroke-width="1"/>
-                    <rect x="4" y="3" width="8" height="4" fill="#55ff55"/>
-                    <circle cx="6" cy="11" r="1" fill="#ffaa00"/>
-                    <circle cx="10" cy="11" r="1" fill="#55ffff"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="exp-title">Game Server Development</h4>
-                  <span class="exp-tier">MINECRAFT &amp; JVM PERFORMANCE</span>
-                </div>
-              </div>
-              <p class="exp-desc">
-                Architected and administered production Minecraft servers on Spigot and Paper: configured YAML plugin pipelines, tuned Aikar JVM garbage collection flags, and maintained strict 20.0 TPS under load.
-              </p>
-              <div class="exp-tags">
-                <span class="exp-tag">Paper / Spigot</span>
-                <span class="exp-tag">JVM Tuning</span>
-                <span class="exp-tag">Plugin Config</span>
-                <span class="exp-tag">20 TPS Sync</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: KEY ACHIEVEMENTS & COMPETITIONS -->
-    <section id="achievements" class="section-wrapper">
-      <div class="mc-window">
-        <div class="mc-window-header">
-          <div class="window-title">
-            <span>🏆</span> KEY ACHIEVEMENTS &amp; COMPETITIONS
-          </div>
-          <span class="window-badge">VERIFIED RECORD</span>
-        </div>
-
-        <div class="mc-window-body">
-          <div class="achievement-banner-box">
-            <span>
-              ⚡ <strong>RECOGNIZED EXCELLENCE:</strong> Elite athletic state ranking, competitive esports tournament leadership, and engineering competition builds.
-            </span>
-          </div>
-
-          <div class="achievements-grid">
-            <!-- Achievement 1: State Ranking Table Tennis Player -->
-            <div class="trophy-card">
-              <div class="trophy-badge">STATE RANKING</div>
-              <div class="trophy-top">
-                <div class="trophy-icon-frame">
-                  <svg width="28" height="28" viewBox="0 0 16 16">
-                    <circle cx="8" cy="7" r="5" fill="#ff3333"/>
-                    <rect x="7" y="11" width="2" height="4" fill="#a0522d"/>
-                    <circle cx="12" cy="4" r="1.5" fill="#ffffff"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="trophy-name">State Ranking Player</h4>
-                  <span style="font-size: 9px; color: var(--mc-gold);">Table Tennis (Delhi)</span>
-                </div>
-              </div>
-
-              <p class="trophy-desc">
-                Achieved official state ranking in Delhi for competitive Table Tennis. Developed split-second reaction speed, tactical spin reads, mental composure under championship pressure, and athletic endurance.
-              </p>
-
-              <div class="trophy-stats-box">
-                <div class="t-stat">
-                  <span class="t-stat-label">DISCIPLINE</span>
-                  <span class="t-stat-val">ELITE</span>
-                </div>
-                <div class="t-stat">
-                  <span class="t-stat-label">REFLEXES</span>
-                  <span class="t-stat-val">&lt; 150ms</span>
-                </div>
-                <div class="t-stat">
-                  <span class="t-stat-label">STATE</span>
-                  <span class="t-stat-val">DELHI</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Achievement 2: Counter Strike Tournament Host & 2nd Place -->
-            <div class="trophy-card">
-              <div class="trophy-badge">HOST &amp; 2ND PLACE</div>
-              <div class="trophy-top">
-                <div class="trophy-icon-frame">
-                  <svg width="28" height="28" viewBox="0 0 16 16">
-                    <rect x="2" y="2" width="12" height="12" fill="#2d333b"/>
-                    <circle cx="8" cy="8" r="4" fill="#ffaa00"/>
-                    <line x1="8" y1="2" x2="8" y2="14" stroke="#000" stroke-width="1"/>
-                    <line x1="2" y1="8" x2="14" y2="8" stroke="#000" stroke-width="1"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="trophy-name">High School CS Tournament</h4>
-                  <span style="font-size: 9px; color: var(--mc-yellow);">Organizer &amp; Silver Medalist</span>
-                </div>
-              </div>
-
-              <p class="trophy-desc">
-                Spearheaded and hosted the official Counter-Strike e-sports tournament in high school: configured dedicated game servers, managed tournament brackets and broadcast streams, while simultaneously captaining team to 2nd position!
-              </p>
-
-              <div class="trophy-stats-box">
-                <div class="t-stat">
-                  <span class="t-stat-label">TEAMS</span>
-                  <span class="t-stat-val">16+ SQUADS</span>
-                </div>
-                <div class="t-stat">
-                  <span class="t-stat-label">PLACEMENT</span>
-                  <span class="t-stat-val">2ND PLACE</span>
-                </div>
-                <div class="t-stat">
-                  <span class="t-stat-label">ROLE</span>
-                  <span class="t-stat-val">HOST &amp; IGL</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Achievement 3: Robotics Competitions -->
-            <div class="trophy-card">
-              <div class="trophy-badge">COMPETITION BUILDS</div>
-              <div class="trophy-top">
-                <div class="trophy-icon-frame">
-                  <svg width="28" height="28" viewBox="0 0 16 16">
-                    <rect x="3" y="4" width="10" height="9" fill="#5c6370"/>
-                    <circle cx="6" cy="7" r="1.5" fill="#55ffff"/>
-                    <circle cx="10" cy="7" r="1.5" fill="#55ffff"/>
-                    <rect x="6" y="10" width="4" height="1" fill="#ff5555"/>
-                    <line x1="8" y1="1" x2="8" y2="4" stroke="#ffaa00" stroke-width="2"/>
-                  </svg>
-                </div>
-                <div>
-                  <h4 class="trophy-name">Robotics Competition Builds</h4>
-                  <span style="font-size: 9px; color: var(--mc-aqua);">Hardware Engineering &amp; Logic</span>
-                </div>
-              </div>
-
-              <p class="trophy-desc">
-                Constructed, wired, and programmed custom robots for competitive arenas: integrating microcontrollers, ultrasonic and infrared obstacle sensors, motor drivers, chassis mechanics, and autonomous navigation logic.
-              </p>
-
-              <div class="trophy-stats-box">
-                <div class="t-stat">
-                  <span class="t-stat-label">SENSORS</span>
-                  <span class="t-stat-val">ULTRASONIC/IR</span>
-                </div>
-                <div class="t-stat">
-                  <span class="t-stat-label">MODE</span>
-                  <span class="t-stat-val">AUTONOMOUS</span>
-                </div>
-                <div class="t-stat">
-                  <span class="t-stat-label">ARENA</span>
-                  <span class="t-stat-val">MULTI-EVENT</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: THE INTERACTIVE LAB (DEDICATED SEPARATE TAB) -->
-    <section id="lab" class="section-wrapper">
-      <div class="mc-window">
-        <div class="mc-window-header">
-          <div class="window-title">
-            <span>🧪</span> THE INTERACTIVE LAB // SANDBOX &amp; TOYS
-          </div>
-          <span class="window-badge" style="color:#38bdf8; border-color:#0284c7;">INTERACTIVE PLAYGROUND</span>
-        </div>
-
-        <div class="mc-window-body">
-          <p class="lab-intro-text">
-            A dedicated sandbox showcasing Kanav's interactive systems: an in-browser 2x2 Crafting Table with custom recipes, an interactive Minecraft server CLI terminal simulator, and an AI/ML neural classification matrix.
+          <p id="aboutText" class="text-slate-200 text-base sm:text-[17px] leading-relaxed">
+            I am a first-year B.Tech Computer Science (AI/ML specialization) undergraduate at Newton School of Technology, Pune (Class of 2030), focusing on backend systems, open-source software maintenance, and developer tooling. My hands-on engineering work centers on building cross-platform Python applications, multiplayer server infrastructure (MGU.ONE), and automated Linux and Docker workflows. Through the S&amp;AI Open-Source Contribution Program, I actively diagnose bugs, refactor edge cases, and submit verified pull requests to shared algorithm repositories. I am seeking software engineering or AI/ML internship opportunities where I can build reliable, well-tested, and scalable software systems.
           </p>
+        </div>
 
-          <div class="lab-grid-container">
-            <!-- 1. Interactive 2x2 Crafting Workbench -->
-            <div class="workbench-card">
-              <div class="workbench-top">
-                <span class="workbench-icon">🔨</span>
-                <h4>2x2 CRAFTING WORKBENCH</h4>
-              </div>
-              <p class="workbench-sub">Choose a recipe preset or click ingredients to craft custom creations:</p>
-
-              <div class="workbench-grid-row">
-                <div class="craft-2x2-box">
-                  <div class="craft-slot" id="craft-slot-1" title="Crafting Slot 1">🧠</div>
-                  <div class="craft-slot" id="craft-slot-2" title="Crafting Slot 2">⚡</div>
-                  <div class="craft-slot" id="craft-slot-3" title="Crafting Slot 3">🖥️</div>
-                  <div class="craft-slot" id="craft-slot-4" title="Crafting Slot 4">🏓</div>
-                </div>
-                <div class="craft-arrow-sym">➔</div>
-                <div class="craft-result-box">
-                  <div class="craft-slot craft-output-slot" id="craft-output" title="Click to inspect crafted item!">🤖</div>
-                  <span class="craft-output-label" id="craft-output-name">Crafted: Autonomous AI Agent</span>
-                </div>
-              </div>
-
-              <div class="recipe-presets">
-                <span class="preset-label">Recipes:</span>
-                <button class="recipe-btn" data-recipe="ai">🤖 AI Agent</button>
-                <button class="recipe-btn" data-recipe="server">🚀 20.0 TPS Server</button>
-                <button class="recipe-btn" data-recipe="athlete">🏆 TT Trophy</button>
-              </div>
-            </div>
-
-            <!-- 2. AI / ML Neural Weights Matrix -->
-            <div class="ai-interactive-chamber">
-              <div class="chamber-heading">
-                <span>🧠</span>
-                <span>AI / ML NEURAL WEIGHTS MATRIX</span>
-              </div>
-              <p style="font-family: var(--font-silk); font-size: 11px; color: #aaa;">
-                Adjust inputs to calculate real-time neural activation and predict the optimal domain match:
-              </p>
-
-              <div class="ai-weights-controls">
-                <div class="weight-row">
-                  <span class="weight-label">AI / ML Curiosity:</span>
-                  <input type="range" class="weight-slider" min="50" max="100" value="95">
-                  <span class="weight-val">95%</span>
-                </div>
-                <div class="weight-row">
-                  <span class="weight-label">Hardware &amp; Systems:</span>
-                  <input type="range" class="weight-slider" min="50" max="100" value="90">
-                  <span class="weight-val">90%</span>
-                </div>
-                <div class="weight-row">
-                  <span class="weight-label">Competitive Reflexes:</span>
-                  <input type="range" class="weight-slider" min="50" max="100" value="88">
-                  <span class="weight-val">88%</span>
-                </div>
-                <div class="weight-row">
-                  <span class="weight-label">Server &amp; CLI Automation:</span>
-                  <input type="range" class="weight-slider" min="50" max="100" value="92">
-                  <span class="weight-val">92%</span>
-                </div>
-              </div>
-
-              <div class="ai-prediction-screen">
-                <div class="pred-title">NEURAL CLASSIFICATION OUTPUT:</div>
-                <div class="pred-result" id="ai-prediction-text">Autonomous AI Agent Architect (91% Match)</div>
-                <div class="pred-bar">
-                  <div class="pred-bar-fill" id="ai-pred-bar"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3. Interactive Minecraft Server CLI Terminal -->
-          <div class="server-console-box">
-            <div class="console-topbar">
-              <div class="console-dots">
-                <span class="console-dot" style="background:#ff5f56"></span>
-                <span class="console-dot" style="background:#ffbd2e"></span>
-                <span class="console-dot" style="background:#27c93f"></span>
-              </div>
-              <span class="console-title">kanav@server-core: ~ (Minecraft Live Console Simulator)</span>
-              <span style="font-size: 9px; color:#55ff55;">● ONLINE</span>
-            </div>
-
-            <div class="console-terminal" id="server-console-output">
-              <div class="console-line info">[10:12:00 INFO]: Preparing start region for sandbox simulator</div>
-              <div class="console-line success">[10:12:01 INFO]: Loaded 20.0 TPS. Memory free: 4892MB / 8192MB</div>
-              <div class="console-line">[10:12:02 INFO]: Kanav joined the server. (Rank: Lead Admin &amp; ML Engineer)</div>
-              <div class="console-line info">&gt; Welcome to Kanav's CLI environment. Type <b>help</b> or click the quick command chips below.</div>
-            </div>
-
-            <div class="console-quick-cmds">
-              <span style="font-size: 9px; color: #888; align-self: center;">Quick Exec:</span>
-              <button class="cmd-chip" data-cmd="skills">skills</button>
-              <button class="cmd-chip" data-cmd="status">status</button>
-              <button class="cmd-chip" data-cmd="tps">tps</button>
-              <button class="cmd-chip" data-cmd="git">git</button>
-              <button class="cmd-chip" data-cmd="clear">clear</button>
-            </div>
-
-            <div class="console-input-row">
-              <span class="console-prompt-sym">&gt;</span>
-              <input type="text" id="console-user-input" class="console-input" placeholder="Type a command (e.g., 'help', 'status', 'tps')..." autocomplete="off">
-            </div>
-          </div>
-
+        <!-- Quick Action Links -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href="#sai-contributions" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/10">
+            <span>View 10 S&amp;AI Pull Requests</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </a>
+          <a id="heroGithubBtn" href="https://github.com/Lomo2099" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm border border-slate-700 transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+            <span id="heroGithubLabel">github.com/Lomo2099</span>
+          </a>
+          <a href="#projects" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-medium text-sm border border-slate-800 transition">
+            <span>Technical Projects</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: HOBBIES & PURSUITS -->
-    <section id="hobbies" class="section-wrapper">
-      <div class="mc-window">
-        <div class="mc-window-header">
-          <div class="window-title">
-            <span>🏓</span> INTERESTS, ATHLETICS &amp; PURSUITS
+    <!-- =================================================================== -->
+    <!-- SECTION 2: CATEGORIZED TECHNICAL SKILLS (WITH PROOF LINKS)          -->
+    <!-- =================================================================== -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">02 // Verified Stack</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Categorized Technical Skills</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Every skill links directly to applied project code or S&amp;AI pull request proof.
+        </p>
+      </div>
+
+      <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JS so every skill badge links directly to proof -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS (10 PULL REQUESTS)         -->
+    <!-- =================================================================== -->
+    <section id="sai-contributions" class="scroll-mt-24">
+      <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-6 sm:p-8 mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">03 // Open-Source Verification</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">S&amp;AI Open-Source Contributions</h2>
+            <p class="text-sm text-slate-300 mt-2 max-w-2xl">
+              Ten structured bug fixes, algorithmic improvements, and test-coverage pull requests submitted under branch convention <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">student/e26b07f1226/&lt;Task-ID&gt;</code>.
+            </p>
           </div>
-          <span class="window-badge">OFF-DUTY PURSUITS</span>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a id="saiRepoLink" href="https://github.com/S-AI-Projects/algorithms" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium border border-slate-700 transition">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+              <span id="saiRepoName">S-AI-Projects / algorithms</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 PR Cards Container -->
+      <div id="prListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered dynamically from PORTFOLIO_DATA.pullRequests -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: FEATURED TECHNICAL PROJECTS                              -->
+    <!-- =================================================================== -->
+    <section id="projects" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">04 // Engineering Systems</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Featured Technical Projects</h2>
+        <p class="text-sm text-slate-400 mt-1">
+          End-to-end software systems detailing problem statements, architecture, tech stack, and individual ownership.
+        </p>
+      </div>
+
+      <div id="projectsContainer" class="space-y-6">
+        <!-- Rendered dynamically from PORTFOLIO_DATA.projects -->
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: EDUCATION & VERIFIED ACHIEVEMENTS                        -->
+    <!-- =================================================================== -->
+    <section id="education" class="scroll-mt-24">
+      <div class="mb-6">
+        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">05 // Academic &amp; Credentials</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Education &amp; Verified Achievements</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Education Column -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-6">
+          <div class="flex items-center gap-2.5 border-b border-slate-800 pb-4">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-white">Academic Background</h3>
+          </div>
+
+          <div class="space-y-5">
+            <div class="relative pl-5 border-l-2 border-emerald-500/60">
+              <span class="inline-block text-xs font-mono text-emerald-400 mb-1">2026 – 2030 (Expected Graduation)</span>
+              <h4 class="text-base font-bold text-white">B.Tech in Computer Science &amp; Engineering (AI &amp; ML)</h4>
+              <p class="text-sm text-slate-300 mt-0.5">Newton School of Technology, Pune</p>
+              <p class="text-xs text-slate-400 mt-1.5">First-Year Undergraduate</p>
+            </div>
+
+            <div class="relative pl-5 border-l-2 border-slate-700">
+              <span class="inline-block text-xs font-mono text-slate-400 mb-1">Completed 2026</span>
+              <h4 class="text-base font-bold text-white">Senior Secondary (Class XII — CBSE)</h4>
+              <p class="text-sm text-slate-300 mt-0.5">Physics, Chemistry, Mathematics, and Computer Science (Python)</p>
+            </div>
+          </div>
         </div>
 
-        <div class="mc-window-body">
-          <div class="hobbies-grid-full">
-            <!-- Hobby 1 -->
-            <div class="hobby-card">
-              <div class="hobby-icon-wrap">🏓</div>
-              <div class="hobby-info">
-                <h4>Sports &amp; Table Tennis</h4>
-                <p>Competitive table tennis, intense rallies, fitness, and training physical reaction times to sub-second precision.</p>
-              </div>
+        <!-- Achievements Column -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-5">
+          <div class="flex items-center gap-2.5 border-b border-slate-800 pb-4">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
             </div>
+            <h3 class="text-lg font-bold text-white">Verified Achievements &amp; Roles</h3>
+          </div>
 
-            <!-- Hobby 2 -->
-            <div class="hobby-card">
-              <div class="hobby-icon-wrap">🎮</div>
-              <div class="hobby-info">
-                <h4>Tactical &amp; Sandbox Gaming</h4>
-                <p>Counter-Strike tactical strategies, Minecraft sandbox engineering, automation, and team communication in high-stakes matches.</p>
-              </div>
-            </div>
-
-            <!-- Hobby 3 -->
-            <div class="hobby-card">
-              <div class="hobby-icon-wrap">💻</div>
-              <div class="hobby-info">
-                <h4>All Things Computer Systems</h4>
-                <p>Exploring operating systems, benchmarking memory buses, disassembling peripherals, reading architecture whitepapers, and building custom rigs.</p>
-              </div>
-            </div>
+          <div id="achievementsContainer" class="space-y-4">
+            <!-- Rendered dynamically from PORTFOLIO_DATA.achievements -->
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 6: CONTACT (ENDER CHEST) -->
-    <section id="contact" class="section-wrapper">
-      <div class="mc-window">
-        <div class="mc-window-header">
-          <div class="window-title">
-            <span>📦</span> THE ENDER CHEST // CONNECT WITH KANAV
-          </div>
-          <span class="window-badge">COMMS ONLINE</span>
+    <!-- =================================================================== -->
+    <!-- SECTION 6: CONTACT & VERIFIED PROFILES                              -->
+    <!-- =================================================================== -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 p-6 sm:p-8">
+        <div class="mb-6">
+          <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">06 // Get In Touch</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Contact &amp; Verified Accounts</h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Direct links to my professional email, LinkedIn, and the exact GitHub account used for all S&amp;AI pull requests.
+          </p>
         </div>
 
-        <div class="mc-window-body">
-          <div class="contact-chest-box">
-            <div class="chest-header">
-              <svg class="chest-icon" viewBox="0 0 16 16">
-                <rect width="16" height="16" fill="#171e22"/>
-                <rect x="2" y="3" width="12" height="10" fill="#0b585c"/>
-                <rect x="7" y="6" width="2" height="3" fill="#ffffff"/>
-              </svg>
-              <div>
-                <h3 class="chest-title">Transmit a Message to Kanav</h3>
-                <p style="font-family: var(--font-silk); font-size: 11px; color: #8bb2be;">
-                  Open to AI/ML collaborations, high-performance systems engineering, robotics challenges, and tech discussions.
-                </p>
-              </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Email Card -->
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono uppercase text-slate-400">Professional Email</span>
+              <p id="contactEmailText" class="text-base font-semibold text-white mt-1 break-all">kanavpandey1234@gmail.com</p>
             </div>
-
-            <div class="contact-channels-grid">
-              <a href="mailto:kanav@example.com" class="contact-card" title="Send Email">
-                <div class="contact-card-icon">✉️</div>
-                <div class="contact-card-info">
-                  <h5>Electronic Mail</h5>
-                  <p>Send a direct dispatch</p>
-                </div>
+            <div class="flex items-center gap-2">
+              <a id="contactEmailLink" href="mailto:kanavpandey1234@gmail.com" class="flex-1 text-center px-3 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition">
+                Send Email
               </a>
-
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-card" title="GitHub Profile">
-                <div class="contact-card-icon">🐙</div>
-                <div class="contact-card-info">
-                  <h5>GitHub Repositories</h5>
-                  <p>Inspect commits &amp; code</p>
-                </div>
-              </a>
-
-              <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="contact-card" title="Discord">
-                <div class="contact-card-icon">💬</div>
-                <div class="contact-card-info">
-                  <h5>Discord Comms</h5>
-                  <p>Chat &amp; Game Server Co-op</p>
-                </div>
-              </a>
-
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-card" title="LinkedIn">
-                <div class="contact-card-info">💼</div>
-                <div class="contact-card-info">
-                  <h5>Professional Network</h5>
-                  <p>Connect on LinkedIn</p>
-                </div>
-              </a>
+              <button onclick="copyEmail()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition" title="Copy Email">
+                Copy
+              </button>
             </div>
+          </div>
 
-            <div class="minecraft-chat-copybox">
-              <div>
-                <div style="font-size: 9px; color: #aaa; margin-bottom: 4px;">DIRECT MESSAGE COMMAND:</div>
-                <div class="copy-cmd-text">/msg Kanav "Hey! Saw your portfolio, let's connect!"</div>
-              </div>
-              <button class="mc-btn" id="copy-cmd-btn">📋 COPY CMD</button>
+          <!-- GitHub Card -->
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono uppercase text-slate-400">GitHub (S&amp;AI PR Account)</span>
+              <p id="contactGithubHandle" class="text-base font-semibold text-white mt-1 font-mono">@Lomo2099</p>
             </div>
+            <a id="contactGithubLink" href="https://github.com/Lomo2099" target="_blank" rel="noopener noreferrer" class="w-full text-center px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 text-xs font-semibold transition">
+              Open GitHub Profile &rarr;
+            </a>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono uppercase text-slate-400">LinkedIn Profile</span>
+              <p id="contactLinkedinHandle" class="text-base font-semibold text-white mt-1">in/kanav-pandey-b3098a450</p>
+            </div>
+            <a id="contactLinkedinLink" href="https://www.linkedin.com/in/kanav-pandey-b3098a450/" target="_blank" rel="noopener noreferrer" class="w-full text-center px-3 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-semibold transition">
+              Connect on LinkedIn &rarr;
+            </a>
           </div>
         </div>
       </div>
@@ -722,222 +324,455 @@
 
   </main>
 
-  <!-- FIXED BOTTOM HOTBAR (9 SLOTS) -->
-  <nav class="mc-hotbar-container" aria-label="Inventory Navigation">
-    <div id="hotbar-item-name">Compass of Identity</div>
-
-    <div class="hotbar-slots">
-      <!-- Slot 1: About (Compass) -->
-      <div class="hotbar-slot active" data-target="about" data-warp="pearl" title="Slot 1: About Kanav">
-        <span class="slot-key">1</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <circle cx="8" cy="8" r="7" fill="#666" stroke="#000" stroke-width="1"/>
-          <circle cx="8" cy="8" r="5" fill="#333"/>
-          <polygon points="8,4 10,8 8,7 6,8" fill="#ff3333"/>
-          <polygon points="8,12 10,8 8,9 6,8" fill="#ffffff"/>
-        </svg>
-        <span class="slot-count">1</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Compass of Identity</span>
-          <span class="tooltip-lore">About Kanav (18yo AI/ML Explorer)</span>
-        </div>
-      </div>
-
-      <!-- Slot 2: Experience (Redstone Torch) -->
-      <div class="hotbar-slot" data-target="experience" data-warp="pearl" title="Slot 2: Skills & Tech">
-        <span class="slot-key">2</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <rect x="7" y="7" width="2" height="7" fill="#8b5a2b"/>
-          <rect x="6" y="3" width="4" height="4" fill="#ff3333"/>
-          <rect x="7" y="4" width="2" height="2" fill="#ffaaaa"/>
-        </svg>
-        <span class="slot-count">4</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Redstone Torch</span>
-          <span class="tooltip-lore">Skills: Git, CLI, Hardware, Server</span>
-        </div>
-      </div>
-
-      <!-- Slot 3: Achievements (Golden Apple / Trophy) -->
-      <div class="hotbar-slot" data-target="achievements" data-warp="pearl" title="Slot 3: Key Achievements">
-        <span class="slot-key">3</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <circle cx="8" cy="9" r="6" fill="#ffaa00"/>
-          <circle cx="8" cy="9" r="4" fill="#ffee55"/>
-          <rect x="8" y="1" width="1" height="3" fill="#8b5a2b"/>
-          <path d="M9 2 Q11 1 12 3" stroke="#55ff55" stroke-width="1" fill="none"/>
-        </svg>
-        <span class="slot-count">3</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Enchanted Golden Apple</span>
-          <span class="tooltip-lore">Achievements: TT State, CS 2nd, Robotics</span>
-        </div>
-      </div>
-
-      <!-- Slot 4: Interactive Lab (Crafting / Brewing) -->
-      <div class="hotbar-slot" data-target="lab" data-warp="pearl" title="Slot 4: Interactive Lab">
-        <span class="slot-key">4</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <rect x="2" y="2" width="12" height="12" fill="#1b1d36" stroke="#38bdf8" stroke-width="1"/>
-          <circle cx="8" cy="8" r="3" fill="#38bdf8"/>
-          <line x1="8" y1="2" x2="8" y2="14" stroke="#38bdf8" stroke-width="1"/>
-        </svg>
-        <span class="slot-count">1</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Interactive Lab</span>
-          <span class="tooltip-lore">Crafting Workbench, CLI &amp; AI Matrix</span>
-        </div>
-      </div>
-
-      <!-- Slot 5: Hobbies & Pursuits (Feather / Paddle) -->
-      <div class="hotbar-slot" data-target="hobbies" data-warp="pearl" title="Slot 5: Hobbies & Athletics">
-        <span class="slot-key">5</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <circle cx="8" cy="8" r="6" fill="#0d5c63" stroke="#000" stroke-width="1"/>
-          <circle cx="8" cy="8" r="4" fill="#2fe3ea"/>
-          <rect x="6" y="6" width="2" height="2" fill="#ffffff"/>
-        </svg>
-        <span class="slot-count">16</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Interests &amp; Athletics</span>
-          <span class="tooltip-lore">Table Tennis, Gaming, Systems</span>
-        </div>
-      </div>
-
-      <!-- Slot 6: Contact Ender Chest -->
-      <div class="hotbar-slot" data-target="contact" data-warp="pearl" title="Slot 6: Contact Kanav">
-        <span class="slot-key">6</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <rect x="2" y="3" width="12" height="10" fill="#0b585c"/>
-          <rect x="7" y="6" width="2" height="3" fill="#ffffff"/>
-        </svg>
-        <span class="slot-count">1</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Ender Chest</span>
-          <span class="tooltip-lore">Connect &amp; Message Kanav</span>
-        </div>
-      </div>
-
-      <!-- Slot 7: Inventory GUI Modal -->
-      <div class="hotbar-slot" id="slot-inv-btn" title="Slot 7: Open Inventory [E]">
-        <span class="slot-key">7</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <rect x="2" y="2" width="12" height="12" fill="#c68642" stroke="#000" stroke-width="1"/>
-          <rect x="6" y="5" width="4" height="6" fill="#8b5a2b"/>
-          <circle cx="8" cy="7" r="1" fill="#ffaa00"/>
-        </svg>
-        <span class="slot-count">INV</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Player Backpack [E]</span>
-          <span class="tooltip-lore">View Armor, Stats &amp; Storage</span>
-        </div>
-      </div>
-
-      <!-- Slot 8: Audio SFX Toggle -->
-      <div class="hotbar-slot" id="slot-sfx-btn" title="Slot 8: Sound Effects">
-        <span class="slot-key">8</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <rect x="3" y="4" width="4" height="8" fill="#aa00aa"/>
-          <polygon points="7,4 12,1 12,15 7,12" fill="#ff55ff"/>
-        </svg>
-        <span class="slot-count">SFX</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Note Block (Audio)</span>
-          <span class="tooltip-lore">Toggle 8-bit Sound FX</span>
-        </div>
-      </div>
-
-      <!-- Slot 9: Jump to Top -->
-      <div class="hotbar-slot" data-target="hero" data-warp="pearl" title="Slot 9: Jump to Top">
-        <span class="slot-key">9</span>
-        <svg class="slot-item-icon" viewBox="0 0 16 16">
-          <rect width="16" height="16" fill="#4d8b4d"/>
-          <rect x="2" y="2" width="12" height="12" fill="#87ceeb"/>
-          <polygon points="8,4 12,10 4,10" fill="#ffff55"/>
-        </svg>
-        <span class="slot-count">TOP</span>
-        <div class="slot-tooltip">
-          <span class="tooltip-title">Overview Beacon</span>
-          <span class="tooltip-lore">Jump back to page header</span>
-        </div>
-      </div>
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p>Kanav Pandey &bull; Newton School of Technology, Pune</p>
+      <p class="font-mono text-slate-500">S&amp;AI Open-Source Portfolio</p>
     </div>
-  </nav>
+  </footer>
 
-  <!-- INVENTORY GUI MODAL ('E' KEY OR INV BUTTON) -->
-  <div id="inventory-modal">
-    <div class="mc-inv-dialog">
-      <div class="inv-header">
-        <span class="inv-title">Crafting &amp; Player Inventory</span>
-        <button class="inv-close-btn" id="inv-close-btn">✕</button>
-      </div>
+  <!-- ===================================================================== -->
+  <!-- PORTFOLIO DATA & RENDERING SCRIPT                                     -->
+  <!-- ===================================================================== -->
+  <script id="portfolio-data-script">
+    /**
+     * SINGLE SOURCE OF TRUTH FOR KANAV PANDEY'S PORTFOLIO
+     * Edit values directly here OR use the built-in "[Customize & Export HTML]" drawer
+     * in the footer to update and download a clean static index.html file.
+     */
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: "Kanav Pandey",
+        enrollmentId: "e26b07f1226",
+        email: "kanavpandey1234@gmail.com",
+        githubUsername: "Lomo2099",
+        linkedinUrl: "https://www.linkedin.com/in/kanav-pandey-b3098a450/",
+        linkedinHandle: "in/kanav-pandey-b3098a450",
+        saiRepoName: "S-AI-Projects / algorithms",
+        saiRepoUrl: "https://github.com/S-AI-Projects/algorithms"
+      },
 
-      <div class="inv-top-row">
-        <!-- Armor Column -->
-        <div class="inv-armor-column">
-          <div class="inv-slot-box" title="Diamond Helmet (Protection IV)">⛑️</div>
-          <div class="inv-slot-box" title="Diamond Chestplate (Unbreaking III)">🦺</div>
-          <div class="inv-slot-box" title="Elytra Wings">🪽</div>
-          <div class="inv-slot-box" title="Diamond Boots (Feather Falling IV)">👢</div>
-        </div>
+      // Section 2: Categorized Technical Skills (Every skill links directly to applied proof)
+      skillCategories: [
+        {
+          category: "Languages",
+          accent: "emerald",
+          skills: [
+            { name: "Python", proofLabel: "10 S&AI PRs & Desktop Apps", targetId: "#sai-contributions" },
+            { name: "Java / JVM", proofLabel: "MGU.ONE Server Infrastructure", targetId: "#project-mgu" },
+            { name: "HTML / CSS / JavaScript", proofLabel: "Interactive Developer Portfolio", targetId: "#about" },
+            { name: "Bash / Zsh", proofLabel: "Linux & Docker Workflows", targetId: "#project-n8n" }
+          ]
+        },
+        {
+          category: "Frameworks & Libraries",
+          accent: "cyan",
+          skills: [
+            { name: "unittest & doctest", proofLabel: "Contract & Mutation Tests (S&AI)", targetId: "#pr-task-10" },
+            { name: "CustomTkinter", proofLabel: "Easy Video Compressor GUI", targetId: "#project-compressor" },
+            { name: "yt-dlp", proofLabel: "Media Downloader Backend", targetId: "#project-downloader" },
+            { name: "PaperMC / LuckPerms / MythicMobs", proofLabel: "MGU.ONE Multiplayer Systems", targetId: "#project-mgu" }
+          ]
+        },
+        {
+          category: "Tools & Environments",
+          accent: "indigo",
+          skills: [
+            { name: "Git & GitHub", proofLabel: "10 Verified S&AI PRs (#74–#83)", targetId: "#sai-contributions" },
+            { name: "Docker & n8n", proofLabel: "Containerized Calendar Automation", targetId: "#project-n8n" },
+            { name: "Linux / systemd", proofLabel: "System & Server Hosting", targetId: "#achievement-mgu" },
+            { name: "OBS Studio", proofLabel: "Technical Walkthrough Recording", targetId: "#sai-contributions" }
+          ]
+        }
+      ],
 
-        <!-- Player Visual Preview Frame -->
-        <div class="inv-player-box">
-          <img src="avatar.png" alt="Player Model" class="inv-player-avatar" onerror="this.src='avatar.jpg'">
-        </div>
+      // Section 3: 10 S&AI Open-Source Pull Requests
+      pullRequests: [
+        {
+          taskNumber: 1,
+          taskId: "R24-T001",
+          title: "test(array): lock down contract of max_ones_index (R24-T001)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/74",
+          changes: "Added an input/output contract docstring to `max_ones_index` in `algorithms/array/max_ones_index.py`, added boundary and non-mutation tests in `tests/test_array.py`, and created `work/R24-T001/check.py`.",
+          rationale: "Locked down edge-case behavior for empty, single-element, and adjacent-zero arrays while proving the input list is never mutated."
+        },
+        {
+          taskNumber: 2,
+          taskId: "R24-T002",
+          title: "test(math): define supported boundaries of factorial (R24-T002)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/75",
+          changes: "Documented supported integer boundaries (0, 1, 2, 5) and error conditions in `algorithms/math/factorial.py`, and added boundary and side-effect tests in `tests/test_math.py`.",
+          rationale: "Ensured domain boundaries are explicitly specified and invalid inputs fail predictably without side effects."
+        },
+        {
+          taskNumber: 3,
+          taskId: "R24-T003",
+          title: "test(sorting): cross-check can_attend_meetings against reference oracle (R24-T003)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/76",
+          changes: "Defined and exported `Interval` with doctests in `algorithms/sorting/meeting_rooms.py` and `__init__.py`, and added `TestMeetingRooms` in `tests/test_sorting.py`.",
+          rationale: "Cross-checked overlap detection against an independent pairwise reference oracle across 21 interval collections to prevent boundary scheduling bugs."
+        },
+        {
+          taskNumber: 4,
+          taskId: "R24-T004",
+          title: "test(linked_list): test Node invariant and is_cyclic properties (R24-T004)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/77",
+          changes: "Documented `Node` structural invariants in `algorithms/linked_list/is_cyclic.py` and added fixture plus 100-case deterministic property tests (seed 20260309) in `tests/test_linked_list.py`.",
+          rationale: "Verified that node values and next-pointer links remain consistent across varied cyclic and acyclic linked-list topologies."
+        },
+        {
+          taskNumber: 5,
+          taskId: "R24-T005",
+          title: "test(sorting): make verification repeatable for insertion_sort (R24-T005)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/78",
+          changes: "Documented deterministic execution, in-place mutation, and isolation contracts with doctests in `algorithms/sorting/insertion_sort.py`, and added repeatability tests in `tests/test_sorting.py`.",
+          rationale: "Guaranteed identical deterministic sorting across repeated isolated runs and verified in-place list identity."
+        },
+        {
+          taskNumber: 6,
+          taskId: "R24-T006",
+          title: "refactor(data_structures): simplify metric refresh and balance calculation in AvlTree (R24-T006)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/79",
+          changes: "Extracted `_refresh_metrics()` in `algorithms/data_structures/avl_tree.py`, simplified the balance loop to `while abs(self.balance) > 1:`, added `in_order_traverse` doctests, and added rotation tests in `tests/test_data_structures.py`.",
+          rationale: "Eliminated duplicated height/balance refresh calls across rotations, reducing maintenance risk while preserving AVL invariants."
+        },
+        {
+          taskNumber: 7,
+          taskId: "R24-T007",
+          title: "docs(data_structures): publish runnable worked example for _Node in SeparateChainingHashTable (R24-T007)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/80",
+          changes: "Added an executable worked example with doctests for `_Node` allocation, chaining, and key updates in `algorithms/data_structures/separate_chaining_hash_table.py` plus transition tests in `tests/test_data_structures.py`.",
+          rationale: "Made bucket collision handling and in-place node updates self-documenting and continuously verified via runnable doctests."
+        },
+        {
+          taskNumber: 8,
+          taskId: "R24-T008",
+          title: "test(graph): cover failure and unreachable sink path in maximum_flow_bfs (R24-T008)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/81",
+          changes: "Documented the unreachable-sink termination branch and input immutability in `algorithms/graph/maximum_flow_bfs.py`, and added isolated-sink and post-failure recovery tests in `tests/test_graph.py`.",
+          rationale: "Proved the BFS flow loop terminates cleanly with zero flow when the sink is unreachable without corrupting subsequent calls."
+        },
+        {
+          taskNumber: 9,
+          taskId: "R24-T009",
+          title: "test(graph): measure work done and complexity scaling for a_star (R24-T009)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/82",
+          changes: "Added formal O(b^d) vs O(E log V) complexity documentation in `algorithms/graph/a_star.py`, added `TestAStar` in `tests/test_graph.py`, and recorded scaling metrics in `work/R24-T009/check.py`.",
+          rationale: "Formalized heuristic complexity bounds and empirically verified pathfinding work across growing grid sizes and disconnected graphs."
+        },
+        {
+          taskNumber: 10,
+          taskId: "R24-T010",
+          title: "test(searching): prove mutation resistance for search_range (R24-T010)",
+          prUrl: "https://github.com/S-AI-Projects/algorithms/pull/83",
+          changes: "Documented binary search partition invariants (`target <= nums[mid]`) in `algorithms/searching/search_range.py`, added boundary/repeatability tests in `tests/test_searching.py`, and built a mutant check in `work/R24-T010/check.py`.",
+          rationale: "Demonstrated that off-by-one partition mutations (changing `<=` to `<`) are immediately caught by the test suite."
+        }
+      ],
 
-        <!-- 2x2 Crafting In Inventory -->
-        <div class="inv-crafting-box">
-          <span style="font-size: 8px; color: #555; margin-bottom: 2px;">CRAFTING</span>
-          <div class="crafting-grid-2x2">
-            <div class="inv-slot-box">🧠</div>
-            <div class="inv-slot-box">⚡</div>
-            <div class="inv-slot-box">🖥️</div>
-            <div class="inv-slot-box">🏓</div>
+      // Section 4: Featured Projects
+      projects: [
+        {
+          id: "project-compressor",
+          title: "Easy Video Compressor (Video Compressor Pro)",
+          subtitle: "Multi-Threaded Desktop Video Compression Utility Targeting Exact Size Percentages",
+          problem: "Compressing large video files to fit upload or bandwidth limits typically requires complex FFmpeg CLI flags and blocks the user interface during batch processing.",
+          architecture: "Built a modern desktop application in Python with CustomTkinter featuring drag-and-drop batch queuing, concurrent background worker threads for parallel compression, custom destination controls, and real-time per-video progress tracking.",
+          stack: ["Python", "CustomTkinter", "Multithreading"],
+          role: "Solo developer — designed the GUI, implemented parallel worker queues, and added percentage-targeted compression workflows.",
+          repoUrl: "https://github.com/Lomo2099/Easy-Video-Compressor",
+          docsNote: "Includes feature overview, drag-and-drop usage instructions, and queue tracking documentation."
+        },
+        {
+          id: "project-downloader",
+          title: "YouTube & Instagram Video/Audio Downloader",
+          subtitle: "Cross-Platform Desktop Media Extraction Utility",
+          problem: "Downloading YouTube or Instagram videos and audio often pushes users toward ad-heavy, unreliable third-party websites or complex terminal commands.",
+          architecture: "Built a clean Python desktop wrapper around yt-dlp for reliable media extraction with format selection and streamlined local file saving.",
+          stack: ["Python", "yt-dlp", "CustomTkinter"],
+          role: "Solo developer — built the extraction pipeline, format handling, and desktop user interface.",
+          repoUrl: "https://github.com/Lomo2099/YouTube-and-Instagram-Downloader.-",
+          docsNote: "Includes setup instructions and supported platform workflow."
+        },
+        {
+          id: "project-mgu",
+          title: "MGU.ONE — Multiplayer Network & Community Systems",
+          subtitle: "Cross-Version Minecraft Server Infrastructure, Permissions & Custom Combat Architecture",
+          problem: "Running a live multiplayer community requires stable cross-version connectivity, strict role-based permission boundaries, and custom combat mechanics without introducing server lag or TPS drops.",
+          architecture: "Configured and administered PaperMC server infrastructure with LuckPerms hierarchical permission trees, MythicMobs custom combat/boss mechanics, and cross-version proxy/network routing tuned for consistent 20.0 TPS performance.",
+          stack: ["PaperMC", "LuckPerms", "MythicMobs", "Java / JVM", "Linux"],
+          role: "Server Administrator & Community Systems Lead — managed LuckPerms permission hierarchies, MythicMobs combat configurations, and live network infrastructure.",
+          repoUrl: "https://github.com/Lomo2099",
+          docsNote: "Includes permission hierarchy architecture and server configuration workflows."
+        },
+        {
+          id: "project-n8n",
+          title: "Local Docker & n8n Google Calendar Automation Workflow",
+          subtitle: "Self-Hosted Containerized Scheduling Pipeline with OAuth 2.0 Integration",
+          problem: "Coordinating recurring academic deadlines and schedule updates across local tools and Google Calendar manually introduces friction and missed reminders.",
+          architecture: "Containerized a self-hosted n8n workflow engine using Docker and integrated Google Calendar OAuth 2.0 credentials to automate webhook-triggered event creation and schedule synchronization.",
+          stack: ["Docker", "n8n", "Google Calendar API", "OAuth 2.0", "Bash / Zsh"],
+          role: "Configured persistent Docker volume networking, Google Cloud OAuth 2.0 consent credentials, and JSON webhook automation nodes.",
+          repoUrl: "https://github.com/Lomo2099",
+          docsNote: "Includes Docker Compose setup and OAuth2 callback configuration notes."
+        }
+      ],
+
+      // Section 5: Verified Achievements
+      achievements: [
+        {
+          id: "achievement-sai",
+          title: "S&AI Open-Source Contribution Program (10 Pull Requests)",
+          date: "November 2026",
+          description: "Completed 10 structured bug fixes, algorithmic optimizations, and unit test additions on S-AI-Projects/algorithms following strict branch and review standards.",
+          verifyLabel: "Verify Pull Requests on GitHub",
+          verifyUrl: "https://github.com/S-AI-Projects/algorithms/pulls?q=is%3Apr+author%3ALomo2099"
+        },
+        {
+          id: "achievement-mgu",
+          title: "Server Administrator & Community Systems Lead — MGU.ONE",
+          date: "2026",
+          description: "Configured LuckPerms permission hierarchies, MythicMobs combat mechanics, and cross-version network infrastructure for live multiplayer communities.",
+          verifyLabel: "Verify GitHub Profile",
+          verifyUrl: "https://github.com/Lomo2099"
+        },
+        {
+          id: "achievement-contest",
+          title: "Competitive Programming & Algorithmic Problem Solving (NST Pune)",
+          date: "2026",
+          description: "Active participant in campus algorithmic contests and weekly problem-solving sprints focusing on Python data structures and complexity analysis.",
+          verifyLabel: "Verify GitHub Activity",
+          verifyUrl: "https://github.com/Lomo2099"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const { profile, skillCategories, pullRequests, projects, achievements } = PORTFOLIO_DATA;
+
+      // Update Profile & Contact Links
+      const ghUrl = `https://github.com/${profile.githubUsername}`;
+      document.getElementById("heroGithubBtn").href = ghUrl;
+      document.getElementById("heroGithubLabel").textContent = `github.com/${profile.githubUsername}`;
+      document.getElementById("saiRepoLink").href = profile.saiRepoUrl;
+      document.getElementById("saiRepoName").textContent = profile.saiRepoName;
+
+      document.getElementById("contactEmailText").textContent = profile.email;
+      document.getElementById("contactEmailLink").href = `mailto:${profile.email}`;
+      document.getElementById("contactGithubHandle").textContent = `@${profile.githubUsername}`;
+      document.getElementById("contactGithubLink").href = ghUrl;
+      document.getElementById("contactLinkedinHandle").textContent = profile.linkedinHandle;
+      document.getElementById("contactLinkedinLink").href = profile.linkedinUrl;
+
+      // Render Section 2: Skills with Direct Proof Links
+      const skillsGrid = document.getElementById("skillsGrid");
+      skillsGrid.innerHTML = skillCategories.map(cat => {
+        const badgeAccent =
+          cat.accent === "emerald"
+            ? "border-emerald-500/25 hover:border-emerald-400/60 bg-emerald-500/5"
+            : cat.accent === "cyan"
+            ? "border-cyan-500/25 hover:border-cyan-400/60 bg-cyan-500/5"
+            : "border-indigo-500/25 hover:border-indigo-400/60 bg-indigo-500/5";
+
+        const tagColor =
+          cat.accent === "emerald"
+            ? "text-emerald-400"
+            : cat.accent === "cyan"
+            ? "text-cyan-400"
+            : "text-indigo-400";
+
+        return `
+          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 flex flex-col">
+            <h3 class="text-base font-bold text-white mb-4 flex items-center justify-between">
+              <span>${escapeHtml(cat.category)}</span>
+              <span class="text-xs font-mono text-slate-400">${cat.skills.length} skills</span>
+            </h3>
+            <div class="space-y-2.5 flex-1">
+              ${cat.skills.map(skill => `
+                <a href="${escapeHtml(skill.targetId)}" class="block p-3 rounded-xl border ${badgeAccent} transition group">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-semibold text-sm text-white group-hover:text-emerald-300 transition">${escapeHtml(skill.name)}</span>
+                    <span class="text-[11px] font-mono ${tagColor} flex items-center gap-1 shrink-0">
+                      <span>Proof</span>
+                      <svg class="w-3 h-3 transform group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">${escapeHtml(skill.proofLabel)}</p>
+                </a>
+              `).join("")}
+            </div>
           </div>
-          <div class="inv-craft-output">
-            <span style="font-size: 10px; color: #555;">➜</span>
-            <div class="inv-slot-box" style="border-color: #55ff55;" title="Crafted: Autonomous AI Model">🤖</div>
+        `;
+      }).join("");
+
+      // Render Section 3: 10 S&AI Pull Requests
+      const prListContainer = document.getElementById("prListContainer");
+      prListContainer.innerHTML = pullRequests.map(pr => {
+        const branchName = `student/${profile.enrollmentId}/${pr.taskId}`;
+        return `
+          <article id="pr-task-${pr.taskNumber}" class="target-highlight rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 p-5 sm:p-6 flex flex-col justify-between transition">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs font-bold text-emerald-400">
+                    Task ${pr.taskNumber} &bull; ${escapeHtml(pr.taskId)}
+                  </span>
+                </div>
+                <a href="${escapeHtml(pr.prUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-emerald-400 border border-slate-700 hover:border-emerald-400 text-xs font-semibold transition">
+                  <span>View PR</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
+
+              <div class="mb-3">
+                <span class="inline-block font-mono text-[11px] text-cyan-300 bg-slate-950 border border-slate-800 px-2 py-0.5 rounded">
+                  ${escapeHtml(branchName)}
+                </span>
+              </div>
+
+              <h3 class="text-base font-bold text-white leading-snug mb-3">
+                ${escapeHtml(pr.title)}
+              </h3>
+
+              <div class="space-y-2.5 text-xs sm:text-[13px] text-slate-300 bg-slate-950/70 border border-slate-800/80 rounded-xl p-3.5">
+                <div>
+                  <span class="font-mono text-[11px] uppercase text-slate-400 block mb-0.5">Code Modifications:</span>
+                  <p class="leading-relaxed">${escapeHtml(pr.changes)}</p>
+                </div>
+                <div class="pt-2 border-t border-slate-800/80">
+                  <span class="font-mono text-[11px] uppercase text-slate-400 block mb-0.5">Technical Rationale:</span>
+                  <p class="leading-relaxed text-slate-300">${escapeHtml(pr.rationale)}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Render Section 4: Featured Projects
+      const projectsContainer = document.getElementById("projectsContainer");
+      projectsContainer.innerHTML = projects.map((proj, idx) => `
+        <article id="${escapeHtml(proj.id)}" class="target-highlight rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-5 border-b border-slate-800">
+            <div>
+              <span class="font-mono text-xs text-emerald-400">Project 0${idx + 1}</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">${escapeHtml(proj.title)}</h3>
+              <p class="text-sm text-slate-400 mt-1">${escapeHtml(proj.subtitle)}</p>
+            </div>
+            <a href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold border border-slate-700 transition shrink-0 self-start">
+              <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+              <span>Repository &amp; Docs</span>
+            </a>
           </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+            <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-400 block mb-1.5">Problem Statement</span>
+              <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(proj.problem)}</p>
+            </div>
+            <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-4">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 block mb-1.5">Solution Architecture</span>
+              <p class="text-sm text-slate-300 leading-relaxed">${escapeHtml(proj.architecture)}</p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-slate-300">
+              <span class="font-semibold text-white">Individual Contribution:</span> ${escapeHtml(proj.role)}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              ${proj.stack.map(tech => `
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 font-mono text-xs text-slate-200">
+                  ${escapeHtml(tech)}
+                </span>
+              `).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Render Section 5: Achievements
+      const achievementsContainer = document.getElementById("achievementsContainer");
+      achievementsContainer.innerHTML = achievements.map(ach => `
+        <div id="${escapeHtml(ach.id)}" class="target-highlight rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h4 class="text-sm sm:text-base font-bold text-white">${escapeHtml(ach.title)}</h4>
+            <span class="px-2 py-0.5 rounded bg-slate-800 font-mono text-[11px] text-emerald-400">${escapeHtml(ach.date)}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-2.5">${escapeHtml(ach.description)}</p>
+          <a href="${escapeHtml(ach.verifyUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition">
+            <span>${escapeHtml(ach.verifyLabel)}</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a>
         </div>
-      </div>
+      `).join("");
+    }
 
-      <!-- 27 Storage Slots -->
-      <div class="inv-storage-grid">
-        <div class="inv-slot-box" title="Git Repo">🐙</div>
-        <div class="inv-slot-box" title="Terminal Prompt">&gt;_</div>
-        <div class="inv-slot-box" title="Custom PC Motherboard">🖲️</div>
-        <div class="inv-slot-box" title="20.0 TPS Server Engine">⚙️</div>
-        <div class="inv-slot-box" title="Robotics Microcontroller">🤖</div>
-        <div class="inv-slot-box" title="Table Tennis Trophy">🏓</div>
-        <div class="inv-slot-box" title="Counter Strike Silver Medal">🥈</div>
-        <div class="inv-slot-box" title="Neural Weights Tensor">🧠</div>
-        <div class="inv-slot-box" title="Spigot / Paper JVM">☕</div>
+    // =========================================================================
+    // TOAST & CLIPBOARD HELPERS (NO alert() OR confirm())
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMessage");
+      toastMsg.textContent = message;
+      toast.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+      }, 2800);
+    }
 
-        <div class="inv-slot-box" title="Bash Shell">🐚</div>
-        <div class="inv-slot-box" title="Ultrasonic Sensor">📡</div>
-        <div class="inv-slot-box" title="Infrared Module">🔦</div>
-        <div class="inv-slot-box" title="GPU CUDA Cores">⚡</div>
-        <div class="inv-slot-box" title="State Rank Certificate">📜</div>
-        <div class="inv-slot-box" title="Tournament Bracket">🏆</div>
-        <div class="inv-slot-box" title="Aikar GC Flags">🧹</div>
-        <div class="inv-slot-box" title="SSD NVMe Gen4">💾</div>
-        <div class="inv-slot-box" title="DDR5 High Speed RAM">🔋</div>
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        // Fallback handled silently
+      }
+      document.body.removeChild(textarea);
+    }
 
-        <div class="inv-slot-box" title="Python 3.12">🐍</div>
-        <div class="inv-slot-box" title="Linux Kernel">🐧</div>
-        <div class="inv-slot-box" title="Docker Container">🐳</div>
-        <div class="inv-slot-box" title="SSH Keypair">🔑</div>
-        <div class="inv-slot-box" title="Breadboard &amp; Jumpers">🔌</div>
-        <div class="inv-slot-box" title="Ender Chest Backup">📦</div>
-        <div class="inv-slot-box" title="Curiosity &amp; Drive">🌟</div>
-        <div class="inv-slot-box" title="Competitive Focus">🎯</div>
-        <div class="inv-slot-box" title="Enchanted Book (Mending)">📖</div>
-      </div>
-    </div>
-  </div>
+    function copyEmail() {
+      copyTextFallback(PORTFOLIO_DATA.profile.email);
+      showToast(`Copied ${PORTFOLIO_DATA.profile.email}`);
+    }
 
-  <script src="sound.js"></script>
-  <script src="app.js"></script>
+    // Event Listeners
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      mobileMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+    });
+  </script>
 </body>
 </html>
